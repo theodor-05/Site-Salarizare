@@ -49,13 +49,19 @@
                 runat="server"
                 ControlToValidate="Text4"
                 ErrorMessage="Trebuie introdusă parola pentru a putea actualiza procentele!"
+                
                 ForeColor="Red" />
         </p>
 
         <asp:Button ID="Button1"
             runat="server"
             OnClick="Button1_Click"
-            Text="Modificare procente" CssClass="auto-style1" />
+            Text="Salvare" CssClass="auto-style1" />
+        <asp:Button ID="Button2"
+            runat="server"
+            Text="Anulare" CssClass="auto-style1" 
+            OnClick="Button2_Click" 
+            CausesValidation="False"/>
         <asp:Label ID="Label1" runat="server" Text="Label" Visisble="false"></asp:Label>
     </div>
 

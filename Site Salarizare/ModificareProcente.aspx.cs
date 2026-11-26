@@ -1,20 +1,46 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Data.OracleClient;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Data.OracleClient;
-using System.Configuration;
-using System.Security.Cryptography;
-using System.Text;
 
 public partial class ModificareProcente : System.Web.UI.Page
 {
+    double cas_procent, cass_procent, impozit_procent;
+    string query = @"
+            SELECT cas_procent, cass_procent, impozit_procent
+            FROM procente
+            WHERE id=1
+            ";
     protected void Page_Load(object sender, EventArgs e)
     {
         if (Session["utilizator"] == null)
             Response.Redirect("~/Login.aspx");
+
+        OracleConnection conn = new OracleConnection(ConfigurationManager.ConnectionStrings["Oracle"].ConnectionString);
+        OracleDataReader dr;
+        OracleCommand cmd = new OracleCommand(query, conn);
+        conn.Open();
+        dr = cmd.ExecuteReader();
+        if (dr.Read())
+        {
+            cas_procent = Convert.ToDouble(dr["cas_procent"]);
+            cass_procent = Convert.ToDouble(dr["cass_procent"]);
+            impozit_procent = Convert.ToDouble(dr["impozit_procent"]);
+            dr.Close();
+        }
+        else
+            conn.Close();
+
+        Text1.Text = Convert.ToString(cas_procent * 100);
+        Text2.Text = Convert.ToString(cass_procent * 100);
+        Text3.Text = Convert.ToString(impozit_procent * 100);
     }
 
     string password;
@@ -91,5 +117,28 @@ public partial class ModificareProcente : System.Web.UI.Page
                 Label1.Text = ex.Message;
             }
         }
+    }
+
+    protected void Button2_Click(object sender, EventArgs e)
+    {
+        OracleConnection conn = new OracleConnection(ConfigurationManager.ConnectionStrings["Oracle"].ConnectionString);
+        OracleDataReader dr;
+        OracleCommand cmd = new OracleCommand(query, conn);
+        conn.Open();
+        dr = cmd.ExecuteReader();
+        if (dr.Read())
+        {
+            cas_procent = Convert.ToDouble(dr["cas_procent"]);
+            cass_procent = Convert.ToDouble(dr["cass_procent"]);
+            impozit_procent = Convert.ToDouble(dr["impozit_procent"]);
+            dr.Close();
+        }
+        else
+            conn.Close();
+
+        Text1.Text = Convert.ToString(cas_procent * 100);
+        Text2.Text = Convert.ToString(cass_procent * 100);
+        Text3.Text = Convert.ToString(impozit_procent * 100);
+        Text4.Text = "";
     }
 }

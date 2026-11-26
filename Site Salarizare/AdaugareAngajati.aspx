@@ -71,8 +71,8 @@
             ID="RegularExpressionValidator2"
             runat="server"
             ControlToValidate="Text5"
-            ValidationExpression="[1-9][0-9]?$|^100$"
-            ErrorMessage="Introdu un procent valid (numere cuprinse între 1 și 100)."
+            ValidationExpression="[0-9][0-9]?$|^100$"
+            ErrorMessage="Introdu un procent valid (numere cuprinse între 0 și 100)."
             ForeColor="Red" />
     </p>
 
