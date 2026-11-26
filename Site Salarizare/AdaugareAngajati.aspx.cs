@@ -31,10 +31,12 @@ public partial class AdaugareAngajati : System.Web.UI.Page
             string.IsNullOrWhiteSpace(Text4.Text))
             return;
 
+        string spor = Text5.Text == "" ? "NULL" : Convert.ToString(Convert.ToDouble(Text5.Text) / 100).Replace(",", ".");
+
         string query = @"
         BEGIN
             INSERT INTO angajati (
-                nr_crt, nume, prenume, functie, salariu_baza
+                nr_crt, nume, prenume, functie, salariu_baza, spor, premii_brute, retineri
             )
             VALUES (
                 seq_person.NEXTVAL,
@@ -42,6 +44,9 @@ public partial class AdaugareAngajati : System.Web.UI.Page
                 '" + Text2.Text + @"',
                 '" + Text3.Text + @"',
                 " + Convert.ToDouble(Text4.Text) + @"
+                " + spor + @"
+                " + Convert.ToDouble(Text6.Text) + @"
+                " + Convert.ToDouble(Text7.Text) + @"
             );
 
             recalc_angajati(seq_person.CURRVAL, seq_person.CURRVAL);
@@ -58,6 +63,9 @@ public partial class AdaugareAngajati : System.Web.UI.Page
             Text2.Text = "";
             Text3.Text = "";
             Text4.Text = "";
+            Text5.Text = "0";
+            Text6.Text = "0";
+            Text7.Text = "0";
 
             GridView1.Visible = false;
             conn.Close();
@@ -76,6 +84,10 @@ public partial class AdaugareAngajati : System.Web.UI.Page
     protected void Afisare_Dari()
     {
         double salariu_de_baza = Convert.ToDouble(Text4.Text);
+        double spor = Convert.ToDouble(Text5.Text);
+        double premii_brute = Convert.ToDouble(Text6.Text);
+        double retineri = Convert.ToDouble(Text7.Text);
+
         DataTable dataTable = new DataTable();
         dataTable.Columns.Add("Total brut");
         dataTable.Columns.Add("Brut impozitabil");
@@ -104,7 +116,7 @@ public partial class AdaugareAngajati : System.Web.UI.Page
 
         conn.Close();
 
-        double total_brut = salariu_de_baza * (1 + 0 / 100) + 0; // primul 0 este spor% care este la angajare 0, al doilea este premii brute care la angajare este tot 0
+        double total_brut = salariu_de_baza * (1 + spor / 100) + premii_brute; // primul 0 este spor% care este la angajare 0, al doilea este premii brute care la angajare este tot 0
 
         dataTable.Rows.Add(
             total_brut,
@@ -112,7 +124,7 @@ public partial class AdaugareAngajati : System.Web.UI.Page
             (total_brut - (total_brut * cas_procent) - (total_brut * cass_procent)) * impozit_procent, // Impozit
             total_brut * cas_procent, // CAS
             total_brut * cass_procent, // CASS
-            total_brut - ((total_brut - (total_brut / 4) - (total_brut / 10)) / 10) - (total_brut / 4) - (total_brut / 10) - 0 // Virat card, 0 e retinerea default 0
+            total_brut - ((total_brut - (total_brut / 4) - (total_brut / 10)) / 10) - (total_brut / 4) - (total_brut / 10) - retineri // Virat card, 0 e retinerea default 0
         );
 
         GridView1.DataSource = dataTable;
@@ -149,6 +161,17 @@ public partial class AdaugareAngajati : System.Web.UI.Page
         {
             Afisare_Dari();
         }
+    }
+
+    protected void Button2_Click(object sender, EventArgs e)
+    {
+        Text1.Text = "";
+        Text2.Text = "";
+        Text3.Text = "";
+        Text4.Text = "";
+        Text5.Text = "0";
+        Text6.Text = "0";
+        Text7.Text = "0";
     }
 }
 

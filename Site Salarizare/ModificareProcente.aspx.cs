@@ -20,11 +20,11 @@ public partial class ModificareProcente : System.Web.UI.Page
     string password;
     protected void Button1_Click(object sender, EventArgs e)
     {
-        Label1.Text = "";
         if (string.IsNullOrWhiteSpace(Text1.Text) &&
             string.IsNullOrWhiteSpace(Text2.Text) &&
             string.IsNullOrWhiteSpace(Text3.Text))
         {
+            Label1.Visible = true;
             Label1.Text = "Adaugă cel puțin un procent!";
         }
         else
@@ -61,6 +61,8 @@ public partial class ModificareProcente : System.Web.UI.Page
                 if (dr.Read())
                     password = Convert.ToString(dr["parola_hash"]);
 
+                // PAROLA ESTE "Siaps1" pt modificare procente
+
                 using (SHA256 sha256 = SHA256.Create())
                 {
                     byte[] hash = sha256.ComputeHash(Encoding.UTF8.GetBytes(Text4.Text));
@@ -70,11 +72,13 @@ public partial class ModificareProcente : System.Web.UI.Page
                         Label1.Text = Convert.ToString((Convert.ToDouble(Text1.Text) / 100)).Replace(",", ".");
                         cmd = new OracleCommand(query_update_procente, conn);
                         cmd.ExecuteNonQuery();
+                        Label1.Visible = true;
                         Label1.Text = "Procentele au fost modificate cu success iar salariile angajațiilor au fost recalculate!";
                         Text1.Text = Text2.Text = Text3.Text = Text4.Text = "";
                     }
                     else
                     {
+                        Label1.Visible = true;
                         Label1.Text = "PAROLĂ GREȘITĂ!";
                         Text4.Text = "";
                     }
@@ -83,6 +87,7 @@ public partial class ModificareProcente : System.Web.UI.Page
             }
             catch (Exception ex)
             {
+                Label1.Visible = true;
                 Label1.Text = ex.Message;
             }
         }

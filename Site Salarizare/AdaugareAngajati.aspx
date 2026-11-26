@@ -59,6 +59,60 @@
     </p>
 
     <p>
+        Spor (%):
+        <asp:TextBox ID="Text5" runat="server" AutoPostBack="true" Text="0"/>
+        <asp:RequiredFieldValidator
+            ID="RequiredFieldValidator5"
+            runat="server"
+            ControlToValidate="Text5"
+            ErrorMessage="Introdu un spor!"
+            ForeColor="Red" />
+        <asp:RegularExpressionValidator
+            ID="RegularExpressionValidator2"
+            runat="server"
+            ControlToValidate="Text5"
+            ValidationExpression="[1-9][0-9]?$|^100$"
+            ErrorMessage="Introdu un procent valid (numere cuprinse între 1 și 100)."
+            ForeColor="Red" />
+    </p>
+
+    <p>
+        Premii brute:
+        <asp:TextBox ID="Text6" runat="server" AutoPostBack="true" Text="0"/>
+        <asp:RequiredFieldValidator
+            ID="RequiredFieldValidator6"
+            runat="server"
+            ControlToValidate="Text6"
+            ErrorMessage="Introdu premii brute!"
+            ForeColor="Red" />
+        <asp:RegularExpressionValidator
+            ID="RegularExpressionValidator4"
+            runat="server"
+            ControlToValidate="Text6"
+            ValidationExpression="^\d+(\.\d{1,2})?$"
+            ErrorMessage="Introdu un premiu valid."
+            ForeColor="Red" />
+    </p>
+
+    <p>
+        Rețineri:
+        <asp:TextBox ID="Text7" runat="server" AutoPostBack="true" Text="0"/>
+        <asp:RequiredFieldValidator
+            ID="RequiredFieldValidator7"
+            runat="server"
+            ControlToValidate="Text7"
+            ErrorMessage="Introdu o retinere!"
+            ForeColor="Red" />
+        <asp:RegularExpressionValidator
+            ID="RegularExpressionValidator5"
+            runat="server"
+            ControlToValidate="Text7"
+            ValidationExpression="^\d+(\.\d{1,2})?$"
+            ErrorMessage="Introdu o retinere valida."
+            ForeColor="Red" />
+    </p>
+
+    <p>
         Salariu de bază:
         <asp:TextBox ID="Text4" runat="server" AutoPostBack="true" OnTextChanged="Text4_TextChanged"/>
         <asp:RequiredFieldValidator
@@ -90,7 +144,9 @@
     <asp:Button ID="Button1"
         runat="server"
         OnClick="Button1_Click"
-        Text="Adăugare angajat" CssClass="auto-style1" />
+        Text="Salvare" CssClass="auto-style1" />
+
+    <asp:Button ID="Button2" runat="server" Text="Anulare" OnClick="Button2_Click" />
 
 </asp:Content>
 <asp:Content ID="Content1" runat="server" contentplaceholderid="head">

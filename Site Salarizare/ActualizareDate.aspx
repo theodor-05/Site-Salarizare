@@ -42,7 +42,7 @@
                     <td class="auto-style5"></td>
                 </tr>
             </table>
-            <asp:Label ID="Label1" runat="server" Text="Label" Visible="true"></asp:Label>
+            <asp:Label ID="Label1" runat="server" Text="Label" Visible="false"></asp:Label>
             <br />
         </div>
         

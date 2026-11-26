@@ -56,7 +56,7 @@
             runat="server"
             OnClick="Button1_Click"
             Text="Modificare procente" CssClass="auto-style1" />
-        <asp:Label ID="Label1" runat="server" Text="Label"></asp:Label>
+        <asp:Label ID="Label1" runat="server" Text="Label" Visisble="false"></asp:Label>
     </div>
 
 </asp:Content>

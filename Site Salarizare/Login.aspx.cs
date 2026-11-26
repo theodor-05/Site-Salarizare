@@ -34,6 +34,8 @@ public partial class Login : System.Web.UI.Page
 
             if (dr.Read())
             {
+                // PAROLA ESTE "Siaps1an" pt userul "Raul"
+
                 parola = Convert.ToString(dr["parola_hash"]);
 
                 using (SHA256 sha256 = SHA256.Create())

@@ -97,7 +97,7 @@
                 <ContentTemplate>
                     <div class="header-row">
                         <div class="header-ads">
-                            <asp:Timer ID="Timer1" runat="server" OnTick="Timer1_Tick1" Interval="10000">
+                            <asp:Timer ID="Timer1" runat="server" OnTick="Timer1_Tick1" Interval="1000">
                             </asp:Timer>
                             <asp:Timer ID="Timer2" runat="server" Interval="1000" OnTick="Timer2_Tick">
                             </asp:Timer>

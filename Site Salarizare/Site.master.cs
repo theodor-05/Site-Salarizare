@@ -7,12 +7,11 @@ using System.Web.UI.WebControls;
 
 public partial class HtmlPage : System.Web.UI.MasterPage
 {
-    private int i = 0;
     private string[] img =
     {
         "~/Reclame/Reclama1.jpg",
-        "~/Reclame/Reclama2.jpg",
-        "~/Reclame/Reclama3.jpg",
+        "~/Reclame/Reclama2.png",
+        "~/Reclame/Reclama3.png",
         "~/Reclame/Reclama4.png",
         "~/Reclame/Reclama5.png"
     };
@@ -33,8 +32,11 @@ public partial class HtmlPage : System.Web.UI.MasterPage
     }
     protected void Timer1_Tick1(object sender, EventArgs e)
     {
-        i = (i + 1) % img.Length;
-        Image1.ImageUrl = img[i];
+        int idx = ViewState["idx"] == null ? 0 : (int)ViewState["idx"];
+        idx = (idx + 1) % img.Length;
+        ViewState["idx"] = idx;
+
+        Image1.ImageUrl = img[idx];
     }
     protected void Menu1_MenuItemClick(object sender, MenuEventArgs e)
     {

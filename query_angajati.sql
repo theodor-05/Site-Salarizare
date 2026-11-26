@@ -131,15 +131,3 @@ BEGIN
 
     WHERE nr_crt BETWEEN p_start_id AND p_end_id;
 END;
-
-INSERT INTO app_uers(
-    nume,
-    parola_hash
-) VALUES (
-    'Raul',
-    'Siaps1an1'
-);
-
-SELECT nume, parola_hash
-FROM app_users
-WHERE nume='Mircea';
