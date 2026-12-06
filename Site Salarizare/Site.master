@@ -4,6 +4,7 @@
 
 <html>
 <head runat="server">
+    <meta charset="UTF-8" />
     <title></title>
     <asp:ContentPlaceHolder id="head" runat="server">
     </asp:ContentPlaceHolder>
@@ -78,9 +79,11 @@
                     </asp:MenuItem>
 
                     <asp:MenuItem Text="TIPĂRIRE">
-                        <asp:MenuItem Text="Stat plată">
+                        <asp:MenuItem Text="Stat plată"
+                            NavigateUrl="~/StatPlata.aspx">
                         </asp:MenuItem>
-                        <asp:MenuItem Text="Fluturași">
+                        <asp:MenuItem Text="Fluturași"
+                            NavigateUrl="~/Fluturasi.aspx">
                         </asp:MenuItem>
                     </asp:MenuItem>
 

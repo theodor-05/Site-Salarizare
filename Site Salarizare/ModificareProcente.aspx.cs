@@ -23,6 +23,8 @@ public partial class ModificareProcente : System.Web.UI.Page
         if (Session["utilizator"] == null)
             Response.Redirect("~/Login.aspx");
 
+        Label1.Visible=false;
+
         OracleConnection conn = new OracleConnection(ConfigurationManager.ConnectionStrings["Oracle"].ConnectionString);
         OracleDataReader dr;
         OracleCommand cmd = new OracleCommand(query, conn);

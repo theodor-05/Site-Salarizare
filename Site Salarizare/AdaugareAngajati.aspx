@@ -146,7 +146,9 @@
         OnClick="Button1_Click"
         Text="Salvare" CssClass="auto-style1" />
 
-    <asp:Button ID="Button2" runat="server" Text="Anulare" OnClick="Button2_Click" />
+    <asp:Button ID="Button2" runat="server" Text="Anulare" OnClick="Button2_Click" CausesValidation="False"/>
+
+    <asp:Label ID="Label1" runat="server" Text="Label"></asp:Label>
 
 </asp:Content>
 <asp:Content ID="Content1" runat="server" contentplaceholderid="head">

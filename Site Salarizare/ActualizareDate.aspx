@@ -104,7 +104,7 @@
                     <EditItemTemplate>
                         <asp:TextBox ID="TextBox5" runat="server" Text='<%# Bind("SPOR") %>'></asp:TextBox>
                         <asp:RequiredFieldValidator ID="RequiredFieldValidator5" runat="server" ControlToValidate="TextBox5" ErrorMessage="HUOOOO, NU DAI SPOR LA ANGAJAT!" ForeColor="Red"></asp:RequiredFieldValidator>
-                        <asp:RegularExpressionValidator ID="RegularExpressionValidator5" runat="server" ControlToValidate="TextBox5" ValidationExpression="^([1-9][0-9]?|100)$" ErrorMessage="Introdu un procent valid (numere cuprinse între 1 și 100)." ForeColor="Red"></asp:RegularExpressionValidator>
+                        <asp:RegularExpressionValidator ID="RegularExpressionValidator5" runat="server" ControlToValidate="TextBox5" ValidationExpression="^([0-9][0-9]?|100)$" ErrorMessage="Introdu un procent valid (numere cuprinse între 0 și 100)." ForeColor="Red"></asp:RegularExpressionValidator>
                     </EditItemTemplate>
                     <ItemTemplate>
                         <asp:Label ID="Label5" runat="server" Text='<%# Bind("SPOR") %>'></asp:Label>
